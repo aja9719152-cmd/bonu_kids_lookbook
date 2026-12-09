@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano Banana 3 유아동 실내복 룩북 제작 실무 매뉴얼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --primary: #0d9488;
+      --primary-light: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #f59e0b;
+      --accent-light: #fffbeb;
+      --danger: #e11d48;
+      --danger-light: #fff1f2;
+      --border: #e2e8f0;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .layout {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      gap: 32px;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 24px;
+      height: fit-content;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 32px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 20px 0 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text-sub);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: var(--text-sub);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text-main);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .callout-teal {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      color: #115e59;
+    }
+
+    .callout-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      color: #92400e;
+    }
+
+    .callout-danger {
+      background: var(--danger-light);
+      border-left: 4px solid var(--danger);
+      color: #9f1239;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Prompt Box with Copy Button */
+    .prompt-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5eead4;
+      letter-spacing: 0.03em;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .prompt-text {
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+
+    /* Grid cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .mini-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .guide-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 16px 0;
+      display: block;
+    }
+
+    .step-badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      align-items: flex-start;
+    }
+
+    .step-tag {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+
+    @media print {
+      .sidebar, .copy-btn {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-title">목차 · 실무 가이드</div>
+      <ul class="nav-list">
+        <li><a href="#sec1">1. 핵심 제작 원칙 (4단계)</a></li>
+        <li><a href="#sec2">2. 전속 아동 모델 캐릭터 시트</a></li>
+        <li><a href="#sec3">3. 얇은 내복 비침 제거 &amp; 피팅</a></li>
+        <li><a href="#sec4">4. 자연스러운 구도·포즈·안전 소재</a></li>
+        <li><a href="#sec5">5. 상세페이지 5종 컷 구성표</a></li>
+        <li><a href="#sec6">6. 상황별 복붙 마스터 프롬프트</a></li>
+        <li><a href="#sec7">7. 에러 즉시 복구 &amp; QC 점검</a></li>
+        <li><a href="#sec8">8. Google AI Studio API 설정 가이드</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Hero Banner -->
+      <header class="hero">
+        <span class="badge">Nano Banana 3 실전 룩북 가이드</span>
+        <h1>유아동 실내복(내복) AI 룩북 제작 실무 매뉴얼</h1>
+        <p>AI 특유의 인위적인 느낌을 완벽히 제거하고, 얇은 봄·가을·여름 순면 실내복의 원단 디테일과 은은한 피부 비침까지 살리는 4단계 실사 파이프라인입니다.</p>
+      </header>
+
+      <!-- Section 1 -->
+      <section id="sec1" class="card">
+        <div class="section-header">
+          <span class="step-num">1</span>
+          <h2>핵심 제작 원칙: 왜 한 번에 생성하면 실패할까?</h2>
+        </div>
+        <p>한 번의 프롬프트에 <em>"얇은 내복을 입은 아이 둘이 거실 공부상에서 스티커 놀이를 하는 모습"</em>을 모두 몰아넣으면 AI의 고질적인 공간·물리 연산 오류가 발생합니다.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>① 등판 비침 얼룩 복제</h4>
+            <p>바닥에 놓고 찍은 얇은 내복 사진은 뒷면 패턴과 바닥 색이 비쳐 올라와 있는데, AI가 이를 앞면 디자인으로 착각해 얼룩덜룩하게 입힙니다.</p>
+          </div>
+          <div class="mini-card">
+            <h4>② 카메라 쇼맨십 편향</h4>
+            <p>아이들이 마주 보고 놀다가도 소품이나 스티커를 억지로 카메라 정면 쪽(바깥쪽 볼 등)으로 돌려 배치하거나 한 아이를 테이블 밖으로 밀어냅니다.</p>
+          </div>
+          <div class="mini-card">
+            <h4>③ 어색한 좌식 자세</h4>
+            <p>한국 유아의 편안한 양반다리 대신 서구권·애니메이션 학습 데이터 영향으로 한쪽으로 다리를 모으는 성인 자세('엄마 다리')로 앉힙니다.</p>
+          </div>
+          <div class="mini-card">
+            <h4>④ 종이·이형지 물리 오류</h4>
+            <p>스티커를 뗄 때 이형지가 구겨지고 휘어지는 탄성 변형을 구현하지 못해 빳빳한 판자처럼 합성됩니다.</p>
+          </div>
+        </div>
+        <div class="callout callout-teal">
+          <span class="callout-title">해결 전략: 4단계 분리 공정 (Divide &amp; Conquer)</span>
+          모든 요소를 한 번에 생성하지 않고 <strong>[① 전속 모델 단독 컷 확정 → ② 의상 등판 비침 세탁 → ③ 실측 스펙 기반 착장·안전 소품 합성 → ④ 4K 업스케일]</strong> 순서로 분리해 작업합니다.
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec2" class="card">
+        <div class="section-header">
+          <span class="step-num">2</span>
+          <h2>AI 티 없는 전속 아동 모델(캐릭터) 생성 및 고정</h2>
+        </div>
+        <p>룩북 전체에서 아이 얼굴이 매번 바뀌거나 플라스틱 피부 톤이 나오지 않도록, 의상을 입히기 전에 <strong>브랜드 전속 모델 기준 이미지</strong>를 먼저 확정합니다.</p>
+        <ul>
+          <li><strong>과보정 차단 키워드:</strong> "예쁜 아기" 대신 <code>자연스러운 피부결, 미세한 솜털과 잔머리, 보정 없는 실제 아동 룩북 스냅샷</code>을 명시합니다.</li>
+          <li><strong>현실적 유아 비율:</strong> 서구권 아동 비율 편향을 막기 위해 <code>만 3세 한국인 여아(키 98cm, 몸무게 15kg)</code>처럼 실제 신체 수치를 적습니다.</li>
+          <li><strong>카메라·조명 세팅:</strong> <code>85mm 인물 렌즈, 부드러운 창가 자연광 확산(Diffused daylight), 미세한 필름 그레인</code>을 적용합니다.</li>
+        </ul>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 전속 아동 모델 기준 시트 생성</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">한국 아동복 브랜드 룩북용 전속 모델 기준 캐릭터 시트.
+만 3세 한국인 여아(키 98cm, 몸무게 15kg)와 만 4세 한국인 남아(키 104cm, 몸무게 17kg)의 상반신 및 전신 3면도(정면, 45도 측면, 자연스럽게 웃는 표정).
+과도한 피부 보정이나 AI 특유의 매끈한 광택 없이 자연스러운 피부결과 이마 잔머리, 꾸밈없는 순수한 유아 표정.
+두 아이 모두 깔끔한 흰색 기본 무지 면 티셔츠와 베이지 면바지를 입고 있으며, 밝은 화이트 스튜디오 배경에서 부드러운 자연광으로 촬영한 실제 아동복 피팅 모델 오디션 사진 질감. 85mm 렌즈, 선명한 초점.</div>
+        </div>
+
+        <div class="callout callout-danger">
+          <span class="callout-title">중요 주의사항: 피팅 시 반드시 '1명 단독 컷'으로 분리해 첨부하세요!</span>
+          3면도 시트(여러 명이 한 장에 있는 이미지)를 의상 합성 단계에 그대로 첨부하면 AI가 헷갈려서 한 화면에 쌍둥이를 복제할 수 있습니다. 가장 잘 나온 얼굴을 <strong>여아 단독 컷(<code>[여아 모델 이미지]</code>)</strong>과 <strong>남아 단독 컷(<code>[남아 모델 이미지]</code>)</strong>으로 각각 크롭(분리) 저장해 사용하세요.
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec3" class="card">
+        <div class="section-header">
+          <span class="step-num">3</span>
+          <h2>얇은 실내복 100% 보존 &amp; 살구빛 피부 비침 계산</h2>
+        </div>
+        <p>봄·가을용 40수 순면이나 여름용 메쉬·인견 내복은 두께가 얇습니다. 원본에서 <strong>지저분한 등판(뒷면) 패턴 얼룩만 제거</strong>한 뒤, 아이에게 입힐 때 <strong>살구빛 피부 톤이 은은하게 비쳐 올라오는 반투명도</strong>를 물리적으로 계산해야 합니다.</p>
+
+        <h3>Step 3-1. 등판 비침 제거 &amp; 클린 마스터 에셋화</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 원본 의상 정제 (누끼 + 등판 비침 제거)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">[의상 원본 이미지]의 아동 실내복을 완전한 흰색 스튜디오 배경 위에 평면으로 분리해 줘. 얇은 원단 뒤쪽(등판)에서 비쳐 올라온 흐릿한 뒷면 패턴 잔상과 바닥 배경색이 투과된 얼룩은 모두 제거하고, 앞면의 선명한 메인 프린팅과 얇고 가벼운 순면 원단 고유의 조직감, 목·손목·발목 시보리 골지(Rib) 마감선만 균일하고 깨끗하게 복원해 줘.</div>
+        </div>
+        <p><em>* 실물 촬영 팁: 아직 촬영 전인 제품은 옷 안쪽에 두꺼운 흰 도화지나 흰 수건을 끼워 넣고 찍으면 후보정 시간을 90% 줄일 수 있습니다.</em></p>
+
+        <h3>Step 3-2. 전속 모델 착용 및 '살구빛 피부 비침(15%)' 렌더링</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 얇은 순면 내복 피팅 (반투명 투과 계산)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">[여아 모델 이미지]의 아이에게 [정제된 의상 이미지]의 얇은 봄가을용 순면 실내복 상하의 세트를 입혀줘. 앞면 패턴 위치와 색감, 상하의 분리 허리 라인과 시보리 마감은 원본과 100% 동일하게 고정하되, 옷을 두껍게 표현하지 말고 얇은 40수 순면 내복 원단 특성을 반영해 줘. 원단이 아이 피부에 닿는 어깨, 팔, 배 부분은 아이의 따뜻한 살구빛 피부 톤과 실루엣이 약 15% 정도 은은하게 비쳐 올라오도록 반투명 투과 효과를 자연스럽게 계산해서 렌더링해 줘.</div>
+        </div>
+        <div class="callout callout-amber">
+          <span class="callout-title">계절별 비침 강도 조절 팁</span>
+          • <strong>봄·가을 40수 순면/모달:</strong> 피부 비침 비율 <code>10~15%</code> (흰색·아이보리 원단에 따뜻한 살구빛 기운이 감도는 정도)<br />
+          • <strong>여름 자카드·메쉬·인견:</strong> 피부 비침 비율 <code>25~30%</code> (통기성 조직 사이로 피부 톤이 자연스럽게 비치는 정도)
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec4" class="card">
+        <div class="section-header">
+          <span class="step-num">4</span>
+          <h2>자연스러운 구도·포즈 &amp; 무결점 소품 선택 기준</h2>
+        </div>
+
+        <h3>① 한국 유아 자연 포즈 &amp; 앵글 규칙</h3>
+        <ul>
+          <li><strong>45도 대각선 하이앵글:</strong> 정면 앵글 대신 위에서 비스듬히 내려다보는 45도 대각선 구도를 지정해야 두 아이가 테이블 모서리로 밀리지 않고 중앙에 안정적으로 배치됩니다.</li>
+          <li><strong>한국식 유아 좌식 포즈:</strong> <code>편안하게 양반다리(crossed legs)로 앉아 있거나, 한쪽 무릎을 세우고 놀이감에 몸을 숙인 자연스러운 유아 자세</code>로 명시합니다.</li>
+          <li><strong>시선 처리:</strong> <code>카메라를 의식하지 않고 아이들끼리 마주 보며 웃는 생활 스냅샷, 35mm 렌즈, 얕은 심도</code>를 넣어 화보 특유의 경직감을 없앱니다.</li>
+        </ul>
+
+        <h3>② 소품 선택: '고위험 소재' 배제 vs '무결점 안전 소재' 채택</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">구분</th>
+                <th style="width: 41%;">피해야 할 고위험 소재 (AI 에러 다발)</th>
+                <th style="width: 41%;">적극 추천하는 무결점 안전 소재 (실사급)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>대표 아이템</strong></td>
+                <td>스티커북·비닐 이형지, 정밀 색칠공부, 글자 많은 동화책, 복잡한 선화 캐릭터 러그</td>
+                <td><strong>원목 블록 세트, 수제 초코칩 쿠키, 모닝빵, 한입 크기 과일(딸기·바나나), 유아용 실리콘 컵</strong></td>
+              </tr>
+              <tr>
+                <td><strong>선택 이유</strong></td>
+                <td>이형지가 빳빳하게 펴져 있거나 볼에 붙은 위치·모양이 어긋나면 즉시 합성 티가 남</td>
+                <td>블록 각도나 쿠키 부스러기·빵 모양은 정해진 정답이 없어 생성 결과 자체가 자연스러운 실사 원본이 됨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>③ 실측 스펙(cm·kg) 결합으로 크기 비율(Scale) 고정</h3>
+        <p>상세페이지의 모델 스펙, 의상 호수별 실측, 가구·소품 규격을 함께 입력하면 AI가 모든 피사체를 동일한 <code>1cm</code> 단위 기준 위에서 계산합니다.</p>
+        <ul>
+          <li><strong>모델 스펙:</strong> <code>만 3세 한국인 여아(키 98cm, 몸무게 15kg) / 만 4세 한국인 남아(키 104cm, 몸무게 17kg)</code></li>
+          <li><strong>의상 실측:</strong> <code>100호(상의 총장 39cm, 가슴단면 29cm) — 98cm 아이에게 손목·발목 시보리에 자연스러운 여유 주름이 잡히는 정핏</code></li>
+          <li><strong>가구·소품 치수:</strong> <code>유아용 직사각형 공부상(가로 60cm × 세로 40cm × 높이 26cm) 위, 한 변 3cm 정육면체 원목 블록</code></li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="sec5" class="card">
+        <div class="section-header">
+          <span class="step-num">5</span>
+          <h2>상세페이지용 5종 컷 구성표 (Shot List)</h2>
+        </div>
+        <p>상세페이지 스크롤 흐름에 맞춰 아래 5가지 구성을 순서대로 생성하면 설득력 높은 룩북 세트가 완성됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">컷 순서</th>
+                <th style="width: 24%;">구성 목적</th>
+                <th style="width: 38%;">핵심 연출 및 카메라 앵글</th>
+                <th style="width: 24%;">권장 도구·해상도</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1번 컷</strong></td>
+                <td>메인 대표 썸네일</td>
+                <td>거실 창가 자연광 아래 서 있거나 편안히 앉은 단독 정면/45도 전신 컷 (전체 핏·색감 전달)</td>
+                <td>AI Studio · 4K 출력</td>
+              </tr>
+              <tr>
+                <td><strong>2번 컷</strong></td>
+                <td>원단 신축성·활동성</td>
+                <td>공부상 앞에서 원목 블록을 쌓으며 팔을 뻗는 역동적 자세 (시보리·허리 밴딩 편안함 강조)</td>
+                <td>구글 플로우 테스트 후 4K</td>
+              </tr>
+              <tr>
+                <td><strong>3번 컷</strong></td>
+                <td>일상 생활 스냅 연출</td>
+                <td>유아 공부상에서 수제 쿠키·딸기를 먹으며 웃는 45도 하이앵글 (소비자 공감 유도)</td>
+                <td>AI Studio · 4K 출력</td>
+              </tr>
+              <tr>
+                <td><strong>4번 컷</strong></td>
+                <td>원단 질감·비침 디테일</td>
+                <td>어깨·소매·나염 부위 클로즈업 (40수 순면 조직감과 은은한 피부 톤 투과 확인용)</td>
+                <td>AI Studio · 4K 출력</td>
+              </tr>
+              <tr>
+                <td><strong>5번 컷</strong></td>
+                <td>남매·형제 커플 컷</td>
+                <td>여아(100호)·남아(110호)가 공부상 긴 변에 나란히 양반다리로 앉아 마주 보는 투샷</td>
+                <td>단독 모델 2장 동시 참조</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="sec6" class="card">
+        <div class="section-header">
+          <span class="step-num">6</span>
+          <h2>상황별 복붙 마스터 프롬프트 3종</h2>
+        </div>
+
+        <h3>유형 A. 거실 공부상 + 간식(쿠키·딸기) 타임 (2인 남매 컷)</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 유형 A (쿠키 &amp; 딸기 간식 스냅)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">햇살이 부드럽게 들어오는 한국 가정집 거실의 베이지 단색 원형 러그 위, 가로 60cm × 세로 40cm × 높이 26cm 크기의 밝은 우드톤 유아용 공부상 앞.
+[여아 모델 이미지]의 만 3세 한국인 여아(키 98cm, 몸무게 15kg)와 [남아 모델 이미지]의 만 4세 한국인 남아(키 104cm, 몸무게 17kg)가 공부상 긴 변에 나란히 편안한 양반다리로 앉아 있다.
+두 아이 모두 [정제된 의상 이미지]의 얇은 봄가을용 40수 순면 실내복(100호, 110호)을 입고 있으며, 원단 아래로 살구빛 피부 톤이 약 15% 은은하게 비쳐 올라오는 부드러운 질감이다.
+공부상 위 유아용 실리콘 접시에는 수제 초코칩 쿠키와 딸기가 담겨 있고, 두 아이가 각자 손에 쿠키를 하나씩 쥐고 한입 베어 물며 서로를 마주 보고 환하게 웃고 있다.
+카메라를 의식하지 않는 자연스러운 생활 스냅샷, 45도 대각선 하이앵글 구도, 35mm 렌즈, 필름 카메라 느낌의 자연광 색감.</div>
+        </div>
+
+        <h3>유형 B. 실제 보유 에셋(원목 블록) 합성 컷 (1인 단독 컷)</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 유형 B (실제 원목 블록 에셋 결합)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">햇살이 비치는 거실 단색 러그 위 유아용 공부상(가로 60cm × 세로 40cm).
+[여아 모델 이미지]의 만 3세 한국인 여아(키 98cm)가 [정제된 의상 이미지]의 얇은 40수 순면 실내복을 입고 편하게 양반다리로 앉아 있다. 원단 아래로 따뜻한 살구빛 피부 톤이 15% 은은하게 감돈다.
+공부상 중앙에는 [블록 에셋 이미지]와 동일한 색감과 나무 결을 가진 한 변 3cm 크기의 정육면체 원목 블록 15개가 흩어져 있으며, 아이가 고사리 같은 손으로 블록을 4층 높이로 삐뚤게 쌓아 올리며 집중하고 있는 45도 측면 컷.
+과도한 스튜디오 광택 없이 자연광 아래 포근한 면 원단 주름과 시보리 디테일이 살아 있는 실제 룩북 사진.</div>
+        </div>
+
+        <h3>유형 C. 기존 연출 구도 차용 후 배경·인물 교체 (그림책·교구 컷)</h3>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">복붙용 프롬프트 · 유형 C (3단계 배경·모델 교체 워크플로우)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">프롬프트 복사</button>
+          </div>
+          <div class="prompt-text">1단계(구도 확보): [참고 연출 이미지]에서 테이블 앞 기존 인물을 완전히 제거하고 가려져 있던 테이블 상판과 거실 배경을 자연스럽게 복원해 줘. 테이블 위 두꺼운 유아용 그림책과 원목 교구의 크기와 원근 각도는 그대로 유지해.
+2단계(모델 합성): 복원된 테이블 뒤편에 [여아 모델 이미지]의 만 3세 여아(키 98cm)를 앉히고 [정제된 의상 이미지]의 얇은 순면 실내복(피부 톤 15% 은은한 비침 적용)을 입혀줘. 양손으로 그림책 페이지를 넘기며 호기심 어린 표정으로 바라보는 자연스러운 동작으로 합성해 줘.
+3단계(오리지널리티 확보): 아이 모델과 의상, 소품 위치는 그대로 고정한 채 뒤쪽 거실 배경만 따뜻한 자작나무 창가와 아이보리 커튼이 있는 밝은 스튜디오 거실로 교체해 줘.</div>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section id="sec7" class="card">
+        <div class="section-header">
+          <span class="step-num">7</span>
+          <h2>에러 즉시 복구 치트키 &amp; 최종 QC 체크리스트</h2>
+        </div>
+        <p>전체 구도와 의상 핏이 잘 나왔는데 손가락이나 시보리 색감 같은 작은 부분만 어색할 때는 <strong>브러시(부분 수정)</strong>로 해당 영역만 지정해 아래 프롬프트로 10초 만에 복구하세요.</p>
+        <ul>
+          <li><strong>손가락·손 모양 오류 복구:</strong> <code>선택한 손 영역만 만 3세 유아의 통통하고 자연스러운 다섯 손가락 비율로 수정해 줘. 나머지 의상과 배경은 1픽셀도 변경하지 마.</code></li>
+          <li><strong>목·손목 시보리 변형 복구:</strong> <code>선택한 소매 끝단 영역을 [정제된 의상 이미지]와 동일한 색상과 촘촘한 골지(Rib) 시보리 원단 질감으로 정확히 복원해 줘.</code></li>
+          <li><strong>과도한 비침(속살 노출) 완화:</strong> <code>의상 표면에 비치는 피부 톤 투과율을 절반으로 줄여, 속이 과하게 비치지 않는 포근한 40수 순면 내복 질감으로 보정해 줘.</code></li>
+          <li><strong>앞면 로고·패턴 좌우 반전 교정:</strong> <code>가슴 중앙의 그래픽 프린팅과 글자를 [정제된 의상 이미지]의 정방향 원본과 100% 일치하도록 바로잡아 줘.</code></li>
+        </ul>
+
+        <div class="callout callout-teal">
+          <span class="callout-title">납품 전 최종 품질 점검(QC) 4항목</span>
+          1. 원본 의상의 메인 패턴 위치·개수·로고 방향이 100% 일치하는가?<br />
+          2. 얇은 내복 특유의 은은한 살구빛 톤이 돌되 과하게 비치지 않는가?<br />
+          3. 아이의 다리·손가락 관절과 원목 블록·쿠키의 크기 비율이 자연스러운가?<br />
+          4. 최종 상세페이지 업로드 컷을 Google AI Studio에서 <strong>4K 해상도</strong>로 출력했는가?
+        </div>
+      </section>
+
+      <!-- Section 8 -->
+      <section id="sec8" class="card">
+        <div class="section-header">
+          <span class="step-num">8</span>
+          <h2>Google AI Studio API 결제 및 무료 크레딧 설정 가이드</h2>
+        </div>
+        <p>구글 플로우에서 2K 테스트를 마친 뒤, 상세페이지용 <strong>최종 확정 컷만 4K(장당 약 160원)·8K 초고해상도</strong>로 뽑기 위해 Google AI Studio에 API 키와 선불 크레딧을 연결하는 방법입니다.</p>
+
+        
+
+        <div class="step-badge-list">
+          <div class="step-item">
+            <span class="step-tag">STEP 1</span>
+            <div>
+              <strong>Google AI Studio 접속 및 로그인</strong><br />
+              웹 브라우저에서 <code>aistudio.google.com</code>에 접속한 뒤, 현재 <strong>Google AI Pro</strong>를 구독 중인 구글 계정으로 로그인합니다.
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-tag">STEP 2</span>
+            <div>
+              <strong>API 키 생성 및 결제(Billing) 연결</strong><br />
+              화면 좌측 하단의 <strong>[Get API key]</strong> 메뉴를 클릭하고, 우측 상단 <strong>[Create API key]</strong>를 눌러 새 키를 발급받습니다. 이어서 키 옆에 표시되는 <strong>[Set up billing]</strong> 버튼을 눌러 결제 설정 창으로 이동합니다.
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-tag">STEP 3</span>
+            <div>
+              <strong>최소 $5 선불 충전 및 매달 $10 무료 크레딧 활성화</strong><br />
+              결제 방식을 <strong>선불(Prepay)</strong>로 선택해 최소 금액인 <strong>$5(약 7,000원대)</strong>를 1회 충전합니다. 충전 후 좌측 하단 계정 메뉴의 <strong>[Redeem credits]</strong>를 누르면 Google AI Pro 구독자 혜택인 <strong>매달 $10 무료 크레딧</strong>이 활성화됩니다. (매달 무료 $10가 먼저 차감되며, 충전한 $5는 12개월간 유효하고 잔액 소진 시 자동 정지되어 요금 폭탄이 없습니다.)
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-tag">STEP 4</span>
+            <div>
+              <strong>모델 선택 및 4K 고해상도 출력</strong><br />
+              발급된 API 키를 복사해 개인 웹 도구에 입력하거나, Google AI Studio 우측 패널에서 <strong>Nano Banana 3</strong> 모델을 선택하고 해상도를 <strong>4K</strong>로 설정한 뒤 최종 룩북 이미지를 출력합니다. (매달 무료 $10 크레딧만으로 4K 이미지 약 88장을 추가 비용 없이 생성할 수 있습니다.)
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function copyPrompt(btn) {
+      const textEl = btn.closest('.prompt-box').querySelector('.prompt-text');
+      const text = textEl.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '복사 완료!';
+        btn.style.background = '#0d9488';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.background = '';
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
